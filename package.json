@@ -1,0 +1,36 @@
+{
+  "name": "holo-gaming",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HOLO Gaming - quản lý quán game, phòng net: phiên máy tính giờ theo khu, tài khoản hội viên có số dư, gọi đồ, thanh toán, ca thu ngân; chạy trên máy hoặc trên VPS",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./apps/* dev",
+    "build": "pnpm --filter @gaming/web build && pnpm --filter @gaming/server build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "node scripts/package.mjs",
+    "licenses": "node scripts/check-licenses.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^4.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

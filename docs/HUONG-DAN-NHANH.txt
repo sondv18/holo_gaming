@@ -1,0 +1,41 @@
+HOLO Gaming - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
+==========================================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Gaming" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
+     Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
+     điện thoại, máy tính bảng trong quán cùng dùng thì bật truy cập qua Wi-Fi
+     (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
+   - Lần đầu: tạo tài khoản chủ quán.
+   - Bản 0.1 chưa khóa / mở máy trạm thật: nhân viên mở máy trong phần mềm
+     và bật máy cho khách như thường.
+
+2. BẮT ĐẦU
+   - Cài đặt > Thông tin quán: tên quán, địa chỉ, số điện thoại.
+   - Nhân viên: tạo tài khoản cho quản lý, thu ngân, phục vụ, quầy.
+   - Dùng thử nhanh: Cài đặt > Dữ liệu & sao lưu > Tạo dữ liệu mẫu.
+   - Máy & bảng giá: khai báo bảng giá giờ (giờ thường, khung đêm, làm tròn,
+     tối thiểu, tạm dừng), khu (mỗi khu một bảng giá), cấu hình máy và các máy.
+   - Thực đơn: đồ uống, đồ ăn, thuê thiết bị (tay cầm, tai nghe).
+   - Hội viên & số dư: tạo hội viên, khuyến mãi nạp; nạp tiền cho khách.
+   - Ca thu ngân: mở ca trước khi thu cọc / thanh toán; cuối ca đếm tiền
+     mặt và đóng ca để đối soát.
+   - Vận hành: Sơ đồ máy > bấm máy trống > chọn hội viên, đánh dấu Trừ số
+     dư (hoặc khách lẻ) > đồng hồ chạy, số dư trừ dần, sắp hết thì viền đỏ,
+     hết tiền tự dừng > gọi đồ, chuyển máy, bù giờ trong màn phiên chơi >
+     Thanh toán > dọn máy.
+   - Máy hỏng: Chuyển máy (giữ phiên) > khóa máy hỏng kèm lý do > Bù giờ.
+
+3. DỮ LIỆU & SAO LƯU
+   - Dữ liệu nằm ở %LOCALAPPDATA%\GamingHoloAI\data (bản portable: thư mục
+     data cạnh GamingHoloAI.exe).
+   - Tự sao lưu mỗi ngày và mỗi lần thoát, vào thư mục data\backups.
+   - Khi chuyển sang máy khác: chép nguyên thư mục data (gồm cả file secret.key).
+
+4. GỠ CÀI ĐẶT
+   - Bộ cài hỏi có xóa dữ liệu không. Chọn Không nếu sẽ cài lại.
+
+Mã nguồn và giấy phép: GPL-3.0-or-later, xem LICENSE.txt và README.
