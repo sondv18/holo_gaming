@@ -16,6 +16,8 @@ const ACTIONS: { id: string; label: string }[] = [
   { id: 'order.', label: 'Gọi đồ / hủy món' },
   { id: 'invoice.', label: 'Thanh toán / điều chỉnh' },
   { id: 'deposit.', label: 'Cọc' },
+  { id: 'wallet.', label: 'Số dư hội viên (nạp, hoàn, bù giờ)' },
+  { id: 'promo.', label: 'Khuyến mãi nạp' },
   { id: 'shift.', label: 'Ca thu ngân' },
   { id: 'rate.', label: 'Bảng giá' },
   { id: 'user.', label: 'Tài khoản' },

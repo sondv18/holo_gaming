@@ -102,18 +102,22 @@ export default function TableMap() {
                               {fmtDuration(playMs)}
                             </div>
                             {tb.wallet ? (
-                              <div className={`flex items-center gap-1 text-sm font-semibold tabular-nums ${tb.walletWarn || funds ? 'text-red-600' : 'text-emerald-700'}`}>
+                              <div className={`flex flex-wrap items-center gap-x-1 text-sm font-semibold tabular-nums ${tb.walletWarn || funds ? 'text-red-600' : 'text-emerald-700'}`}>
                                 {tb.walletWarn || funds ? <AlertTriangle size={14} /> : <Wallet size={14} />}
                                 {fmtVnd(tb.walletRemaining)}
-                                {leftMs != null && <span className="font-normal">· {t('còn {t}', { t: fmtDuration(leftMs, false) })}</span>}
+                                {leftMs != null && <span className="whitespace-nowrap font-normal">· {t('còn {t}', { t: fmtDuration(leftMs, false) })}</span>}
                               </div>
                             ) : (
                               <div className="text-sm font-semibold tabular-nums">{fmtVnd(tb.timeAmount + tb.itemsTotal)}</div>
                             )}
                             <div className="truncate text-xs text-slate-500">
-                              {tb.memberName && `${tb.memberName} · `}
-                              {tb.pending > 0 && t('{n} món chờ', { n: tb.pending })}
-                              {tb.deposit > 0 && ` · ${t('cọc')} ${fmtVnd(tb.deposit)}`}
+                              {[
+                                tb.memberName,
+                                tb.pending > 0 ? t('{n} món chờ', { n: tb.pending }) : '',
+                                tb.deposit > 0 ? `${t('cọc')} ${fmtVnd(tb.deposit)}` : '',
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
                             </div>
                           </div>
                         ) : tb.status === 'cleaning' && can('clean.confirm') ? (

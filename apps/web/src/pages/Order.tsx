@@ -237,7 +237,12 @@ export default function SessionPage() {
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-600">
           <span>{t('Tiền đồ')}: <b className="tabular-nums">{fmtVnd(o.itemsTotal)}</b></span>
           {o.depositTotal > 0 && <span>{t('Đã cọc')}: <b className="tabular-nums">{fmtVnd(o.depositTotal)}</b></span>}
-          {o.member && <span>{t('Hội viên')}: <b>{o.member.name}</b> (−{o.member.timeDiscountPct}% {t('giờ')}, −{o.member.itemDiscountPct}% {t('đồ')})</span>}
+          {o.member && (
+            <span>
+              {t('Hội viên')}: <b>{o.member.name}</b>
+              {(o.member.timeDiscountPct > 0 || o.member.itemDiscountPct > 0) && ` (−${o.member.timeDiscountPct}% ${t('giờ')}, −${o.member.itemDiscountPct}% ${t('đồ')})`}
+            </span>
+          )}
           {o.pausePolicy === 'limited' && o.pauseLeftMs != null && <span>{t('Tạm dừng miễn phí còn')}: <b>{fmtDuration(o.pauseLeftMs, false)}</b></span>}
           {o.time.rule === 'minimum' && <span className="text-amber-600">{t('Đang tính thời gian tối thiểu')}</span>}
           {o.time.rule === 'grace' && <span className="text-emerald-600">{t('Chưa tính tiền (dưới thời gian miễn phí)')}</span>}

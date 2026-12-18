@@ -250,7 +250,7 @@ function TxnList({ memberId, compact }: { memberId: string; compact?: boolean })
                 <th className="text-right">{t('Số dư chính')}</th>
                 <th className="text-right">{t('Khuyến mãi')}</th>
                 <th className="text-right">{t('Còn lại')}</th>
-                <th>{t('Ghi chú')}</th>
+                <th className="pl-6">{t('Ghi chú')}</th>
               </tr>
             </thead>
             <tbody>
@@ -264,7 +264,7 @@ function TxnList({ memberId, compact }: { memberId: string; compact?: boolean })
                   <td className={`text-right tabular-nums ${r.amount < 0 ? 'text-red-600' : ''}`}>{r.amount ? fmtVnd(r.amount) : ''}</td>
                   <td className={`text-right tabular-nums ${r.bonus < 0 ? 'text-red-600' : 'text-emerald-700'}`}>{r.bonus ? fmtVnd(r.bonus) : ''}</td>
                   <td className="text-right tabular-nums">{fmtVnd(r.balanceAfter + r.bonusAfter)}</td>
-                  <td className="text-xs text-slate-500">
+                  <td className="pl-6 text-xs text-slate-500">
                     {[r.promoName, r.invoiceCode, r.note, r.userName].filter(Boolean).join(' · ')}
                   </td>
                 </tr>

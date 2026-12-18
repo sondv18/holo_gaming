@@ -38,19 +38,21 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
   },
 );
 
-const FIELD = 'w-full rounded-md border border-slate-300 bg-white text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100';
+// Ô nhập rộng hết chỗ, trừ khi truyền độ rộng riêng (w-40…).
+const field = (className?: string) => cx(/(^|\s)w-/.test(className ?? '') ? '' : 'w-full', FIELD, className);
+const FIELD = 'rounded-md border border-slate-300 bg-white text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {
-  return <input ref={ref} className={cx('h-10 px-3', FIELD, className)} {...rest} />;
+  return <input ref={ref} className={cx('h-10 px-3', field(className))} {...rest} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...rest }, ref) {
-  return <textarea ref={ref} className={cx('px-3 py-2 leading-relaxed', FIELD, className)} {...rest} />;
+  return <textarea ref={ref} className={cx('px-3 py-2 leading-relaxed', field(className))} {...rest} />;
 });
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cx('h-10 px-2', FIELD, className)} {...rest}>
+    <select className={cx('h-10 px-2', field(className))} {...rest}>
       {children}
     </select>
   );
@@ -148,7 +150,7 @@ const BADGE: Record<string, string> = {
 };
 
 export function Badge({ color = 'slate', children, className }: { color?: string; children: ReactNode; className?: string }) {
-  return <span className={cx('inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold', BADGE[color] ?? BADGE.slate, className)}>{children}</span>;
+  return <span className={cx('inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold', BADGE[color] ?? BADGE.slate, className)}>{children}</span>;
 }
 
 
