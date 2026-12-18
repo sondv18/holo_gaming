@@ -760,7 +760,7 @@ export const EN: Record<string, string> = {
   'Dừng giờ': 'Stop clock',
   'Chơi tiếp': 'Continue playing',
   'Đã cọc': 'Deposit',
-  'giờ': 'time',
+  'giờ': 'hour',
   'đồ': 'items',
   'Tạm dừng miễn phí còn': 'Free pause left',
   'Đang tính thời gian tối thiểu': 'Minimum time applies',
@@ -1035,4 +1035,5 @@ export const EN: Record<string, string> = {
   'Quầy': 'Bar',
   'Đồ uống': 'Drinks',
   'Đồ ăn': 'Food',
+  'giờ chơi': 'play time',
 };

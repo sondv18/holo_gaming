@@ -240,7 +240,7 @@ export default function SessionPage() {
           {o.member && (
             <span>
               {t('Hội viên')}: <b>{o.member.name}</b>
-              {(o.member.timeDiscountPct > 0 || o.member.itemDiscountPct > 0) && ` (−${o.member.timeDiscountPct}% ${t('giờ')}, −${o.member.itemDiscountPct}% ${t('đồ')})`}
+              {(o.member.timeDiscountPct > 0 || o.member.itemDiscountPct > 0) && ` (−${o.member.timeDiscountPct}% ${t('giờ chơi')}, −${o.member.itemDiscountPct}% ${t('đồ')})`}
             </span>
           )}
           {o.pausePolicy === 'limited' && o.pauseLeftMs != null && <span>{t('Tạm dừng miễn phí còn')}: <b>{fmtDuration(o.pauseLeftMs, false)}</b></span>}
@@ -457,7 +457,7 @@ function MemberModal({ s, onClose, onOk, busy }: { s: SessionDto; onClose: () =>
         {(list.data ?? []).filter((m) => m.active).map((m) => (
           <button key={m.id} onClick={() => onOk(m.id)} className="flex w-full items-center justify-between rounded-md border border-slate-200 px-3 py-2 text-left text-sm hover:border-brand-400">
             <span><b>{m.name}</b> <span className="text-slate-500">{m.phone}</span></span>
-            <span className="text-xs text-slate-500">−{m.timeDiscountPct}% {t('giờ')} · −{m.itemDiscountPct}% {t('đồ')}</span>
+            <span className="text-xs text-slate-500">−{m.timeDiscountPct}% {t('giờ chơi')} · −{m.itemDiscountPct}% {t('đồ')}</span>
           </button>
         ))}
       </div>
