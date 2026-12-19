@@ -19,6 +19,7 @@ export default function Venue() {
     <div>
       <PageHeader title={t('Máy & bảng giá')} />
       <Tabs
+        tour="venue-tabs"
         value={tab}
         onChange={setTab}
         items={[
@@ -289,7 +290,7 @@ function Tables() {
   const firstArea = areas.data?.[0]?.id ?? '';
   const firstType = types.data?.[0]?.id ?? '';
   return (
-    <Card title={t('Danh sách máy')} actions={<Button size="sm" disabled={!firstArea || !firstType} onClick={() => setF({ id: null, areaId: firstArea, typeId: firstType, name: '', sort: 0, active: true })}><Plus size={16} /> {t('Thêm máy')}</Button>}>
+    <Card tour="venue-pcs" title={t('Danh sách máy')} actions={<Button size="sm" disabled={!firstArea || !firstType} onClick={() => setF({ id: null, areaId: firstArea, typeId: firstType, name: '', sort: 0, active: true })}><Plus size={16} /> {t('Thêm máy')}</Button>}>
       {!q.data || !areas.data || !types.data ? <Loading /> : !firstArea || !firstType ? <Empty title={t('Hãy tạo khu vực và cấu hình máy trước')} /> : q.data.length === 0 ? <Empty title={t('Chưa có máy')} /> : (
         <div className="overflow-hidden rounded-lg border border-slate-200">
           <table className="w-full text-sm">

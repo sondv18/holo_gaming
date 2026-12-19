@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { BarChart3, BellRing, BookOpen, Gamepad2, Coffee, ExternalLink, FileText, Grid2x2, History, LayoutDashboard, LayoutGrid, LifeBuoy, LogOut, Menu, Settings, UserCog, Users, Wallet, WifiOff, X } from 'lucide-react';
+import { BarChart3, BellRing, BookMarked, BookOpen, Gamepad2, Coffee, ExternalLink, FileText, Grid2x2, History, LayoutDashboard, LayoutGrid, LifeBuoy, LogOut, Menu, Settings, UserCog, Users, Wallet, WifiOff, X } from 'lucide-react';
 import type { Permission } from '@gaming/shared';
 import { api, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
@@ -35,6 +35,7 @@ export function Layout({ children }: { children: ReactNode }) {
     { to: '/reports', label: t('Báo cáo'), icon: <BarChart3 size={18} />, need: 'report.view' },
     { to: '/audit', label: t('Nhật ký'), icon: <History size={18} />, need: 'audit.view' },
     { to: '/users', label: t('Nhân viên'), icon: <UserCog size={18} />, need: 'users.manage' },
+    { to: '/guide', label: t('Hướng dẫn'), icon: <BookMarked size={18} /> },
     { to: '/settings', label: t('Cài đặt'), icon: <Settings size={18} /> },
   ];
   const items = all.filter((i) => !i.need || can(i.need));
@@ -45,7 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
   };
 
   const nav = (
-    <nav className="flex flex-1 flex-col gap-1 p-3">
+    <nav data-tour="nav-main" className="flex flex-1 flex-col gap-1 p-3">
       {items.map((it) => (
         <NavLink
           key={it.to}
@@ -98,7 +99,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
         <span className="font-bold">HOLO Gaming</span>
       </Link>
-      <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-2">
+      <nav data-tour="nav-main" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-2">
         {items.map((it) => (
           <NavLink
             key={it.to}
@@ -153,7 +154,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         {horizontal && topBar}
         <header className="flex items-center gap-2 bg-menu-900 px-3 py-2 text-white lg:hidden print:hidden">
-          <button className="rounded p-2 hover:bg-white/10" onClick={() => setOpen(true)} aria-label={t('Mở menu')}>
+          <button data-tour="nav-mobile-menu" className="rounded p-2 hover:bg-white/10" onClick={() => setOpen(true)} aria-label={t('Mở menu')}>
             <Menu size={20} />
           </button>
           <Link to="/map" className="font-bold">

@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { fmtDuration, ROLE_LABELS, type DashboardDto, type ShopDto } from '@gaming/shared';
 import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
+import { OnboardingChecklist } from '../onboarding/index.ts';
 import { fmtNum, fmtVnd } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
 import { Card, Empty, Loading, PageHeader } from '../components/ui.tsx';
@@ -17,6 +18,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-4">
       <PageHeader title={shop.data?.name ?? 'HOLO Gaming'} subtitle={`${me.fullName} · ${t(ROLE_LABELS[me.role])}`} />
+      <OnboardingChecklist />
       {!d ? (
         <Loading />
       ) : (

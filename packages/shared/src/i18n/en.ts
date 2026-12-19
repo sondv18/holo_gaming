@@ -1036,4 +1036,7 @@ export const EN: Record<string, string> = {
   'Đồ uống': 'Drinks',
   'Đồ ăn': 'Food',
   'giờ chơi': 'play time',
+
+  // Module Hướng dẫn
+  'Hướng dẫn': 'Guide',
 };

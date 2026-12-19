@@ -52,11 +52,13 @@ export default function TableMap() {
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        title={t('Sơ đồ máy')}
-        subtitle={<Legend />}
-        actions={q.data && <span className="text-sm text-slate-600">{t('{a} đang chơi · {b} trống', { a: count('playing') + count('paused'), b: count('free') })}</span>}
-      />
+      <div data-tour="map-header">
+        <PageHeader
+          title={t('Sơ đồ máy')}
+          subtitle={<Legend />}
+          actions={q.data && <span className="text-sm text-slate-600">{t('{a} đang chơi · {b} trống', { a: count('playing') + count('paused'), b: count('free') })}</span>}
+        />
+      </div>
       {!q.data ? (
         <Loading />
       ) : q.data.areas.length === 0 ? (
@@ -75,14 +77,15 @@ export default function TableMap() {
             .map((a) => (
               <div key={a.id}>
                 <h3 className="mb-2 font-semibold text-slate-700">{a.name}</h3>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+                <div data-tour="map-pcs" className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
                   {a.tables.map((tb) => {
                     const s = STATUS[tb.status];
                     const funds = tb.stopReason === 'funds';
                     const leftMs = tb.exhaustAt != null ? Math.max(0, tb.exhaustAt - now) : null;
                     const playMs = tb.playMs + (tb.runningSince != null ? Math.max(0, now - q.data.serverNow) : 0);
                     return (
-                      <button key={tb.id} onClick={() => click(tb)} className={`flex min-h-32 flex-col rounded-xl border-2 p-3 text-left transition-colors ${s.box} ${tb.walletWarn || funds ? 'ring-2 ring-red-400' : ''}`}>
+                      // Hướng dẫn: ô máy trống mang data-tour="map-pc-free", ô có khách mang data-tour="map-pc-busy"
+                      <button key={tb.id} data-tour={tb.status === 'free' ? 'map-pc-free' : tb.sessionId ? 'map-pc-busy' : undefined} onClick={() => click(tb)} className={`flex min-h-32 flex-col rounded-xl border-2 p-3 text-left transition-colors ${s.box} ${tb.walletWarn || funds ? 'ring-2 ring-red-400' : ''}`}>
                         <div className="flex items-center justify-between gap-1">
                           <span className="font-bold text-slate-800">{tb.name}</span>
                           <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${s.dot}`} />

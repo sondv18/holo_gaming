@@ -30,6 +30,7 @@ export default function Members() {
     <div className="space-y-4">
       <PageHeader title={t('Hội viên & số dư')} />
       <Tabs
+        tour="members-tabs"
         value={tab}
         onChange={(v) => setTab(v as typeof tab)}
         items={[
@@ -62,11 +63,11 @@ function MemberList() {
     onError: (e) => toast(errMsg(e), 'error'),
   });
   return (
-    <Card>
+    <Card tour="members-list">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <Input placeholder={t('Tìm tên, số điện thoại, mã…')} value={q} onChange={(e) => setQ(e.target.value)} className="max-w-sm" />
         {can('member.manage') && (
-          <Button onClick={() => setF(empty())}>
+          <Button data-tour="members-add" onClick={() => setF(empty())}>
             <Plus size={16} /> {t('Thêm hội viên')}
           </Button>
         )}
