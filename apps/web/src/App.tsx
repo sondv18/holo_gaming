@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { lazy, Suspense, useEffect, useState } from 'react';
+// Tổng quan nạp cùng gói chính: tour Chào mừng (bước đầu không chỉ vào phần tử) dò checklist ngay lúc bấm ❓, không chờ tải trang
+import Dashboard from './pages/Dashboard.tsx';
 import { Navigate, Route, Routes } from 'react-router';
 import type { MeDto } from '@gaming/shared';
 import { api, ApiError, setCsrf, setUnauthorizedHandler } from './lib/api.ts';
@@ -13,7 +15,6 @@ import { LoginPage } from './pages/Login.tsx';
 import { useLive } from './lib/live.ts';
 import { SetupPage } from './pages/Setup.tsx';
 
-const Dashboard = lazy(() => import('./pages/Dashboard.tsx'));
 const TableMap = lazy(() => import('./pages/TableMap.tsx'));
 const Session = lazy(() => import('./pages/Order.tsx'));
 const Kitchen = lazy(() => import('./pages/Kitchen.tsx'));

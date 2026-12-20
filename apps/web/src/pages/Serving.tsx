@@ -22,7 +22,8 @@ export default function Serving() {
   const station = (s: string) => t(STATION_LABELS[s] ?? s);
   return (
     <div>
-      <div data-tour="serving-header"><PageHeader title={t('Ra đồ')} subtitle={q.data ? t('{n} món sẵn sàng mang ra', { n: q.data.reduce((s, x) => s + x.readyQty, 0) }) : ''} /></div>
+      {/* Hướng dẫn: data-tour="serving-header" chỉ gắn khi dữ liệu về, để dò bước "Danh sách" lúc đã tải xong */}
+      <div data-tour={q.data ? 'serving-header' : undefined}><PageHeader title={t('Ra đồ')} subtitle={q.data ? t('{n} món sẵn sàng mang ra', { n: q.data.reduce((s, x) => s + x.readyQty, 0) }) : ''} /></div>
       {!q.data ? (
         <Loading />
       ) : q.data.length === 0 ? (

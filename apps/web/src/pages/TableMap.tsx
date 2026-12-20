@@ -52,7 +52,8 @@ export default function TableMap() {
 
   return (
     <div className="space-y-5">
-      <div data-tour="map-header">
+      {/* Hướng dẫn: data-tour="map-header" — bước đầu chờ sơ đồ tải xong rồi mới dò các bước có điều kiện (máy trống / đang chơi), bấm ❓ lúc đang tải không bỏ nhầm bước */}
+      <div data-tour={q.data ? 'map-header' : undefined}>
         <PageHeader
           title={t('Sơ đồ máy')}
           subtitle={<Legend />}

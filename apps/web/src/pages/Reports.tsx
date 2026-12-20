@@ -38,7 +38,8 @@ export default function Reports() {
         title={t('Báo cáo')}
         actions={
           <>
-            <div data-tour="reports-filter" className="flex flex-wrap gap-2">
+            {/* Hướng dẫn: data-tour="reports-filter" — bước đầu chờ số liệu tải xong, các thẻ số liệu (bước tùy chọn) đã có khi dò bước */}
+            <div data-tour={r ? 'reports-filter' : undefined} className="flex flex-wrap gap-2">
               <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-40" />
               <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="w-40" />
             </div>
