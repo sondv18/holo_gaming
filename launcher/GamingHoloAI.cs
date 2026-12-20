@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("HOLO Gaming")]
 [assembly: AssemblyProduct("HOLO Gaming")]
-[assembly: AssemblyDescription("Quan ly quan cat toc - GPL-3.0-or-later")]
+[assembly: AssemblyDescription("Quan ly quan game, phong net - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Gaming contributors - GPL-3.0-or-later")]
 
 namespace GamingHoloAI
