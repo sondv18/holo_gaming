@@ -10,7 +10,7 @@ import { toast, useApp } from '../lib/store.ts';
 import { OnboardingSettingsCard } from '../onboarding/index.ts';
 import { Appearance } from '../components/Appearance.tsx';
 import { LegalSummary } from '../components/Terms.tsx';
-import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs } from '../components/ui.tsx';
+import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs, TimeInput } from '../components/ui.tsx';
 
 type Tab = 'shop' | 'data' | 'appearance' | 'account';
 
@@ -111,7 +111,7 @@ function Shop() {
         <Card tour="settings-ops" title={t('Vận hành')}>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t('Giờ mở cửa')} hint={t('Dùng tính công suất máy.')}>
-              <Input type="time" value={minToHHMM(f.openMin)} onChange={(e) => setF({ ...f, openMin: hhmmToMin(e.target.value) || 0 })} />
+              <TimeInput value={minToHHMM(f.openMin)} onChange={(v) => setF({ ...f, openMin: hhmmToMin(v) || 0 })} />
             </Field>
             <Field label={t('Giờ đóng cửa')} hint={t('Nhỏ hơn giờ mở nghĩa là qua đêm; 24:00 = nửa đêm.')}>
               <Input value={minToHHMM(f.closeMin)} onChange={(e) => { const v = hhmmToMin(e.target.value); if (!Number.isNaN(v)) setF({ ...f, closeMin: v }); }} />

@@ -136,6 +136,7 @@ export const EN: Record<string, string> = {
   'Quay lại': 'Back',
   'Lý do (bắt buộc)': 'Reason (required)',
   'Giờ': 'Time',
+  'Phút': 'Minute',
   'Việc': 'Action',
   'Người làm': 'By',
   'Lý do': 'Reason',
