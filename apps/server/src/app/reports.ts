@@ -251,6 +251,13 @@ export async function reportXlsx(ctx: AppContext, actor: Actor, from: string, to
   const tr = (s: string) => translate(lang, s);
   const range = `${getShop(ctx).name} · ${from} → ${to}`;
   const hm = (ms: number) => fmtDuration(ms, false);
+  // Thời điểm theo giờ quán, dạng dd/mm/yyyy hh:mm (không ghi chuỗi UTC: lệch 7 tiếng so với giờ Việt Nam)
+  const tz = shopTz(ctx);
+  const when = (ms: number) => {
+    const c = localClock(ms, tz);
+    const [y, m, d] = c.day.split('-');
+    return `${d}/${m}/${y} ${String(Math.floor(c.minute / 60)).padStart(2, '0')}:${String(c.minute % 60).padStart(2, '0')}`;
+  };
   const wb = new ExcelJS.Workbook();
   sheet(
     wb,
@@ -302,8 +309,8 @@ export async function reportXlsx(ctx: AppContext, actor: Actor, from: string, to
     [tr('Thu ngân'), tr('Mở ca'), tr('Đóng ca'), tr('Tiền đầu ca'), tr('Tiền mặt'), tr('Chuyển khoản'), tr('Thẻ'), tr('Tiền mặt phải có'), tr('Tiền mặt đếm được'), tr('Chênh lệch')],
     r.shifts.map((s) => [
       s.userName,
-      new Date(s.openedAt).toISOString(),
-      s.closedAt ? new Date(s.closedAt).toISOString() : '',
+      when(s.openedAt),
+      s.closedAt ? when(s.closedAt) : '',
       s.openingCash,
       s.byMethod.cash,
       s.byMethod.transfer,
@@ -323,7 +330,7 @@ export async function reportXlsx(ctx: AppContext, actor: Actor, from: string, to
     invs.map((i) => [
       i.code,
       i.kind === 'adjust' ? tr('Điều chỉnh') : tr('Bán'),
-      new Date(i.created_at).toISOString(),
+      when(i.created_at),
       i.table_name,
       i.member_name,
       hm(i.play_ms),

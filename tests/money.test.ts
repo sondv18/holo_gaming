@@ -3,8 +3,12 @@
 // báo cáo (docs/02-dac-ta.md mục 4–8, mã BR-M.., BR-C.., BR-K.., BR-R..).
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
+import { createRequire } from 'node:module';
+import type ExcelType from 'exceljs';
 import { localDayStart, MINUTE, type BillDto, type InvoiceDto, type InvoiceRowDto, type ReportDto, type SessionDto, type ShiftDto, type TableMapDto } from '../packages/shared/src/index.ts';
 import { Client, makeApp, seedVenue, setupOwner, TZ, type Clock } from './helpers.ts';
+// exceljs nằm trong apps/server (pnpm không đưa ra thư mục gốc)
+const ExcelJS = createRequire(new URL('../apps/server/package.json', import.meta.url))('exceljs') as typeof ExcelType;
 
 const D = '2026-12-16';
 const at = (hhmm: string) => {
@@ -175,6 +179,13 @@ describe('tiền, ca, báo cáo', () => {
     expect(x.statusCode).toBe(200);
     expect(String(x.headers['content-type'])).toContain('spreadsheetml');
     expect(x.rawPayload.subarray(0, 2).toString()).toBe('PK');
+    // BR-R: thời điểm trong file Excel theo giờ quán (19:30 giờ Việt Nam), không phải chuỗi UTC
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(x.rawPayload);
+    const cells = wb.worksheets.flatMap((ws) => ws.getSheetValues().flat().map(String));
+    expect(cells.some((v) => /T\d\d:\d\d:\d\d\.\d{3}Z/.test(v))).toBe(false);
+    const [y, m, d] = D.split('-');
+    expect(cells).toContain(`${d}/${m}/${y} 19:30`);
   });
 
   it('quầy: món cần pha vào màn quầy, đồ không chế biến và thuê cơ sẵn sàng mang ra ngay', async () => {
