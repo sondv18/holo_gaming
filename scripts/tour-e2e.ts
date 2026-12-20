@@ -12,16 +12,16 @@
 //   node scripts/tour-e2e.ts
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
+import { chromium, type Browser, type BrowserContext, type Page, type Route } from 'playwright-core';
 import { FULL_JOURNEY, TOURS } from '../apps/web/src/onboarding/tours/index.ts';
 import { journeySegments, stepsForDevice, visibleTours } from '../apps/web/src/onboarding/registry.ts';
 
 const BASE = (process.env.GM_E2E_URL ?? 'http://127.0.0.1:48050').replace(/\/$/, '');
 const SHOTS = process.env.GM_E2E_SHOTS ?? '';
-const accounts = [
-  { user: process.env.GM_E2E_USER, pass: process.env.GM_E2E_PASS },
-  { user: process.env.GM_E2E_USER2, pass: process.env.GM_E2E_PASS2 },
-].filter((a): a is { user: string; pass: string } => !!a.user && !!a.pass);
+// GM_E2E_USER/PASS, GM_E2E_USER2/PASS2 … GM_E2E_USER6/PASS6: một tài khoản cho mỗi vai trò cần kiểm
+const accounts = ['', '2', '3', '4', '5', '6']
+  .map((k) => ({ user: process.env[`GM_E2E_USER${k}`], pass: process.env[`GM_E2E_PASS${k}`] }))
+  .filter((a): a is { user: string; pass: string } => !!a.user && !!a.pass);
 if (!accounts.length) {
   console.error('Cần GM_E2E_USER và GM_E2E_PASS (tài khoản thử).');
   process.exit(2);
@@ -38,8 +38,10 @@ const sel = (n: string) => `[data-tour="${n}"]`;
 
 async function launch(): Promise<Browser> {
   const b = process.env.GM_E2E_BROWSER ?? 'msedge';
-  if (b === 'msedge' || b === 'chrome') return chromium.launch({ channel: b, headless: true });
-  return chromium.launch({ executablePath: b, headless: true });
+  // Giao diện tiếng Việt như máy của quán: ngôn ngữ trình duyệt vi-VN (ngày dd/mm), múi giờ Việt Nam ở mỗi context
+  const args = ['--lang=vi-VN'];
+  if (b === 'msedge' || b === 'chrome') return chromium.launch({ channel: b, headless: true, args });
+  return chromium.launch({ executablePath: b, headless: true, args });
 }
 
 async function visible(page: Page, names: string[], timeout: number): Promise<boolean> {
@@ -175,6 +177,7 @@ const isNextScreen = (t: string) => /^(Tiếp|Next): .+ →$/.test(t);
 /** Bấm Tiếp tới hết hành trình, kiểm tra thứ tự màn + nút chuyển màn; trả về danh sách màn đã đi qua. */
 async function driveJourney(page: Page, label: string, tag: string, expected: string[], total = expected.length): Promise<string[]> {
   const visited: string[] = [];
+  const totals = new Map<string, string>();
   let shot = 0;
   for (let n = 0; n < 80; n++) {
     const p = await readPop(page);
@@ -192,6 +195,12 @@ async function driveJourney(page: Page, label: string, tag: string, expected: st
     }
     const m = /(?:Bước|Step) (\d+)\/(\d+)/.exec(p.progress);
     if (m && Number(m[1]) > Number(m[2])) errors.push(`[${label}] ${tag}: bộ đếm sai "${p.progress}"`);
+    // tổng số bước của một màn không được đổi giữa chừng (vd. khi bản ghi / dữ liệu hiện ra)
+    if (m) {
+      const first = totals.get(p.tour);
+      if (first === undefined) totals.set(p.tour, m[2]!);
+      else if (first !== m[2]) errors.push(`[${label}] ${tag}: tổng bước màn ${p.tour} đổi ${first} → ${m[2]} ("${p.progress}")`);
+    }
     if (isDone(p.next)) {
       await page.locator('.driver-popover-next-btn').click();
       break;
@@ -252,8 +261,9 @@ async function runJourney(page: Page, label: string, viewer: { role: string; per
     }
   }
 
-  // 3) ❓ ở màn giữa > "Từ màn này đến hết"
+  // 3) ❓ ở màn giữa > "Từ màn này đến hết", dữ liệu màn tải chậm
   const mid = segs[Math.min(ids.length - 1, Math.max(1, Math.floor(ids.length / 2)))]!;
+  await page.route(SLOW_API, slow);
   await page.goto(BASE + (mid.routes?.[0] ?? '/dashboard'));
   const help = page.locator('[data-tour="onb-help"]:visible').first();
   await help.waitFor({ state: 'visible', timeout: 8000 }).catch(() => errors.push(`[${label}] không thấy nút ❓ trên ${mid.routes?.[0]}`));
@@ -263,7 +273,61 @@ async function runJourney(page: Page, label: string, viewer: { role: string; per
   else {
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${label}-nut-hoi-menu.png`) });
     await fromHere.click();
-    await driveJourney(page, label, `tu-man-${mid.id}`, ids.slice(ids.indexOf(mid.id)), ids.length);
+    // màn đầu của phần còn lại: tour đầu tiên trong hành trình có cùng đường dẫn (vd. Chào mừng của phục vụ nằm ở /map)
+    const from = segs.findIndex((t) => t.routes?.includes(mid.routes?.[0] ?? ''));
+    await driveJourney(page, label, `tu-man-${mid.id}`, ids.slice(from), ids.length);
+  }
+  await page.unroute(SLOW_API, slow);
+}
+
+// Dữ liệu màn tải chậm (máy yếu, mạng LAN): bước tùy chọn chưa vẽ lúc bấm ❓ không được làm lệch bộ đếm / nút "Xong"
+const SLOW_API = /\/api\/v1\/(map|reports|serving|shop|members|shifts|menu|tables|invoices|kitchen|areas|table-types|rate-plans)(\/|\?|$)/;
+const slow = async (route: Route) => {
+  if (route.request().method() === 'GET') await new Promise((r) => setTimeout(r, 1500));
+  await route.continue().catch(() => undefined);
+};
+
+/** ❓ > "Chỉ màn này": đi hết các bước, trả về tổng "Bước x/y" (kiểm không đổi giữa chừng). */
+async function onlyHere(page: Page, label: string, tag: string, route: string): Promise<string | null> {
+  await page.goto(BASE + route);
+  const help = page.locator('[data-tour="onb-help"]:visible').first();
+  if (!(await help.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false))) {
+    errors.push(`[${label}] ${tag}: không thấy nút ❓ trên ${route}`);
+    return null;
+  }
+  await help.click();
+  await page.locator('[data-onb-help="only-here"]').click();
+  let total: string | null = null;
+  for (let n = 0; n < 30; n++) {
+    const p = await readPop(page);
+    if (!p) {
+      errors.push(`[${label}] ${tag}: popover biến mất giữa chừng`);
+      return total;
+    }
+    const m = /(?:Bước|Step) (\d+)\/(\d+)/.exec(p.progress);
+    if (m && total === null) total = m[2]!;
+    else if (m && m[2] !== total) errors.push(`[${label}] ${tag}: tổng bước đổi ${total} → ${m[2]}`);
+    if (isDone(p.next)) {
+      await page.locator('.driver-popover-next-btn').click();
+      break;
+    }
+    await clickAndWaitChange(page, '.driver-popover-next-btn', p.step);
+  }
+  return total;
+}
+
+/** Mỗi màn có bước tùy chọn: bấm ❓ lúc dữ liệu còn đang tải phải ra cùng số bước như khi dữ liệu đã có. */
+async function slowScreens(page: Page, label: string, viewer: { role: string; permissions: string[] }, desktop: boolean) {
+  const segs = journeySegments(FULL_JOURNEY, TOURS, viewer).filter((t) => stepsForDevice(t, desktop).some((s) => s.optional));
+  for (const t of segs) {
+    const route = t.routes?.[0];
+    if (!route) continue;
+    const fast = await onlyHere(page, label, `${t.id}-nhanh`, route);
+    await page.route(SLOW_API, slow);
+    const slowTotal = await onlyHere(page, label, `${t.id}-cham`, route);
+    await page.unroute(SLOW_API, slow);
+    if (fast !== slowTotal) errors.push(`[${label}] màn ${t.id}: tải chậm còn ${slowTotal} bước, tải nhanh ${fast} bước`);
+    else console.log(`  ${label} ${t.id} tải chậm: ${slowTotal} bước như tải nhanh`);
   }
 }
 
@@ -272,7 +336,7 @@ try {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   for (const acc of accounts) {
     for (const vp of VIEWPORTS) {
-      const ctx = await browser.newContext({ ...vp.opts, locale: 'vi-VN' });
+      const ctx = await browser.newContext({ ...vp.opts, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' });
       const me = await login(ctx, acc.user, acc.pass);
       await quietOnboarding(ctx, 'main', me.id);
       const page = await ctx.newPage();
@@ -282,6 +346,7 @@ try {
       await checkSelectors(page, label, me, vp.desktop);
       await runTours(page, label, me);
       await runJourney(page, label, me, vp.desktop);
+      await slowScreens(page, label, me, vp.desktop);
       await ctx.close();
     }
   }
