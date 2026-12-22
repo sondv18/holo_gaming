@@ -1,6 +1,6 @@
 {
   "name": "holo-gaming",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "description": "HOLO Gaming - quản lý quán game, phòng net: phiên máy tính giờ theo khu, tài khoản hội viên có số dư, gọi đồ, thanh toán, ca thu ngân; chạy trên máy hoặc trên VPS",
