@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Gaming - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.4 /DSRCDIR=..\release\GamingHoloAI /DOUTFILE=..\release\GamingHoloAI-0.1.4-Setup.exe GamingHoloAI.nsi
+; Build: makensis /DVERSION=0.1.5 /DSRCDIR=..\release\GamingHoloAI /DOUTFILE=..\release\GamingHoloAI-0.1.5-Setup.exe GamingHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user

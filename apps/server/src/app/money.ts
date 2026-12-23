@@ -319,7 +319,7 @@ export function pay(ctx: AppContext, actor: Actor, i: z.infer<typeof PayInput>):
     const due = total - bill.depositTotal - bill.walletAmount;
     const payments = i.payments.filter((p) => p.amount > 0);
     const paid = payments.reduce((n, p) => n + p.amount, 0);
-    if (paid < due) throw badRequest(`Khách trả thiếu ${due - paid}đ`);
+    if (paid < due) throw badRequest(`Khách trả thiếu ${(due - paid).toLocaleString('vi-VN')}đ`);
     const change = Math.max(0, paid + bill.depositTotal + bill.walletAmount - total);
     const now = ctx.now();
     const day = shopDay(ctx);
